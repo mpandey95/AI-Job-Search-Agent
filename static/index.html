@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Agent | Executive Job Search & Coach</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Vanilla CSS Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-paper-plane logo-icon"></i>
+                    <span>CareerPilot<span class="logo-accent">.ai</span></span>
+                </div>
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Agent Active</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#resume" class="menu-item" data-tab="resume">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Resume Intelligence</span>
+                </a>
+                <a href="#job-scoring" class="menu-item" data-tab="job-scoring">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Job Scoring & Assets</span>
+                </a>
+                <a href="#company" class="menu-item" data-tab="company">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>Company Research</span>
+                </a>
+                <a href="#interview" class="menu-item" data-tab="interview">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>Interview Coach</span>
+                </a>
+                <a href="#offers" class="menu-item" data-tab="offers">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span>Offer Comparator</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h4 id="user-name-display">Candidate Profile</h4>
+                        <p id="user-exp-display">7+ Years Exp</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-search">
+                    <span class="target-badge"><i class="fa-solid fa-indian-rupee-sign"></i> Target: ₹30L - ₹50L LPA</span>
+                </div>
+                <div class="header-actions">
+                    <button id="reset-profile-btn" class="btn btn-secondary-outline btn-sm">
+                        <i class="fa-solid fa-arrows-rotate"></i> Reset Agent State
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Panels -->
+            <div class="panel-container">
+                
+                <!-- 1. DASHBOARD PANEL -->
+                <section id="dashboard" class="tab-panel active">
+                    <div class="panel-header">
+                        <h1>Executive Career Dashboard</h1>
+                        <p>Track your applications, weekly roadmap, and job search metrics.</p>
+                    </div>
+                    
+                    <!-- Metric Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon metric-purple"><i class="fa-solid fa-paper-plane"></i></div>
+                            <div class="metric-details">
+                                <h3 id="stat-apps-sent">0</h3>
+                                <p>Applications Sent</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-blue"><i class="fa-solid fa-reply"></i></div>
+                            <div class="metric-details">
+                                <h3 id="stat-responses">0</h3>
+                                <p>Recruiter Responses</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-cyan"><i class="fa-solid fa-calendar-days"></i></div>
+                            <div class="metric-details">
+                                <h3 id="stat-interviews">0</h3>
+                                <p>Interviews Scheduled</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon metric-green"><i class="fa-solid fa-award"></i></div>
+                            <div class="metric-details">
+                                <h3 id="stat-offers">0</h3>
+                                <p>Offers Received</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Layout -->
+                    <div class="dashboard-layout">
+                        <!-- Left: Tasks and Goals -->
+                        <div class="dashboard-left">
+                            <div class="card card-glass">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-list-check icon-accent"></i> Weekly Career Roadmap</h2>
+                                    <button id="generate-weekly-btn" class="btn btn-primary btn-sm">Generate Weekly Plan</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="weekly-goals-section">
+                                        <h3>Weekly Focus Goals</h3>
+                                        <ul id="weekly-goals-list" class="checklist">
+                                            <li class="checklist-empty">No goals generated yet. Tap "Generate Weekly Plan" after uploading a resume.</li>
+                                        </ul>
+                                    </div>
+                                    <div class="daily-tasks-section">
+                                        <h3>Daily Action Items</h3>
+                                        <div id="daily-tasks-accordions" class="accordion-container">
+                                            <p class="empty-placeholder">Upload your resume to receive custom daily action items.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Right: Applications Tracker -->
+                        <div class="dashboard-right">
+                            <div class="card card-glass">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-clipboard-list icon-accent"></i> Applications Tracker</h2>
+                                    <button id="add-app-btn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-plus"></i> Add Application</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-container">
+                                        <table class="data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Company</th>
+                                                    <th>Role</th>
+                                                    <th>Score</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="applications-table-body">
+                                                <tr>
+                                                    <td colspan="5" class="table-empty">No active applications tracked. Use the Job Scoring engine to add jobs.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. RESUME INTELLIGENCE PANEL -->
+                <section id="resume" class="tab-panel">
+                    <div class="panel-header">
+                        <h1>Resume Intelligence</h1>
+                        <p>Analyze your resume for ATS compatibility and tailor details for cloud roles.</p>
+                    </div>
+
+                    <div class="resume-grid">
+                        <!-- Upload & Profile Summary -->
+                        <div class="resume-left">
+                            <div class="card card-glass upload-card">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-cloud-arrow-up icon-accent"></i> Upload Resume</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="upload-dropzone" id="resume-dropzone">
+                                        <i class="fa-solid fa-file-pdf upload-icon"></i>
+                                        <p>Drag and drop your resume (PDF or TXT) here, or click to browse.</p>
+                                        <input type="file" id="resume-file-input" accept=".pdf,.txt" style="display: none;">
+                                        <span class="file-spec">Supports PDF and Plain Text up to 10MB</span>
+                                    </div>
+                                    <div id="upload-status" class="upload-status" style="display: none;">
+                                        <i class="fa-solid fa-circle-notch fa-spin"></i> Analyzing resume (may take up to 20 seconds)...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card card-glass" id="candidate-overview-card" style="display: none;">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-user-check icon-accent"></i> Extracted Profile Details</h2>
+                                    <span class="score-badge badge-purple" id="ats-score-badge">ATS Score: 0/100</span>
+                                </div>
+                                <div class="card-body">
+                                    <div class="profile-details-grid">
+                                        <div class="detail-item"><strong>Experience:</strong> <span id="extracted-experience">7+ Years</span></div>
+                                        <div class="detail-item"><strong>Target Salary:</strong> <span id="extracted-salary">₹30-50 LPA</span></div>
+                                        <div class="detail-item"><strong>Market Positioning:</strong> <p id="extracted-positioning" class="text-secondary"></p></div>
+                                    </div>
+                                    
+                                    <h3>Strengths</h3>
+                                    <ul id="extracted-strengths" class="tag-list-bullets"></ul>
+                                    
+                                    <h3>Weaknesses</h3>
+                                    <ul id="extracted-weaknesses" class="tag-list-bullets"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Skills & Achievements -->
+                        <div class="resume-right">
+                            <div class="card card-glass" id="candidate-skills-card" style="display: none;">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-toolbox icon-accent"></i> Skills & Certifications</h2>
+                                </div>
+                                <div class="card-body">
+                                    <h3>Core Technical Skills</h3>
+                                    <div class="tag-container" id="extracted-skills"></div>
+                                    
+                                    <h3 class="margin-top-md">Certifications</h3>
+                                    <div class="tag-container" id="extracted-certs"></div>
+                                    
+                                    <h3 class="margin-top-md">Missing Keywords (ATS Optimization)</h3>
+                                    <div class="tag-container tag-container-missing" id="extracted-missing-keywords"></div>
+                                </div>
+                            </div>
+
+                            <div class="card card-glass" id="candidate-achievements-card" style="display: none;">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-trophy icon-accent"></i> Quantified Achievements</h2>
+                                </div>
+                                <div class="card-body">
+                                    <ul id="extracted-achievements" class="bullet-list-styled"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. JOB SCORING & ASSETS PANEL -->
+                <section id="job-scoring" class="tab-panel">
+                    <div class="panel-header">
+                        <h1>Job Match & Application Preparation</h1>
+                        <p>Analyze target job descriptions, calculate match scorecards, and generate application assets.</p>
+                    </div>
+
+                    <div class="job-grid">
+                        <!-- Input JD -->
+                        <div class="job-left">
+                            <div class="card card-glass">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-file-pen icon-accent"></i> Job Description Details</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label for="jd-company">Company Name</label>
+                                        <input type="text" id="jd-company" placeholder="e.g. Google, PhonePe, Snowflake" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="jd-role">Job Title</label>
+                                        <input type="text" id="jd-role" placeholder="e.g. Staff DevOps Engineer, Platform Architect" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="jd-text">Paste Job Description</label>
+                                        <textarea id="jd-text" rows="12" placeholder="Paste the full job requirements, skills, and expectations here..." class="form-control"></textarea>
+                                    </div>
+                                    <button id="score-job-btn" class="btn btn-primary btn-block"><i class="fa-solid fa-calculator"></i> Score & Prepare Assets</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scoring & Assets Outputs -->
+                        <div class="job-right">
+                            <!-- Placeholder -->
+                            <div class="empty-placeholder-card" id="job-scoring-placeholder">
+                                <i class="fa-solid fa-diagram-project placeholder-icon"></i>
+                                <h3>Scorecard & Assets Engine Ready</h3>
+                                <p>Ensure you have uploaded your resume under "Resume Intelligence" first, then paste the Job Description on the left to score matching fit and auto-generate application assets.</p>
+                            </div>
+
+                            <!-- Scoring Results -->
+                            <div id="job-scoring-results" style="display: none;">
+                                <div class="card card-glass">
+                                    <div class="card-header">
+                                        <h2><i class="fa-solid fa-square-poll-vertical icon-accent"></i> Match Scorecard</h2>
+                                        <span class="badge" id="job-tier-badge">Tier A</span>
+                                    </div>
+                                    <div class="card-body">
+                                        <table class="scorecard-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Metric</th>
+                                                    <th>Score</th>
+                                                    <th>Visual Indicators</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Skills Match</td>
+                                                    <td id="score-skills">0%</td>
+                                                    <td><div class="progress-bar-container"><div class="progress-bar bg-purple" id="bar-skills" style="width: 0%;"></div></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Experience Match</td>
+                                                    <td id="score-experience">0%</td>
+                                                    <td><div class="progress-bar-container"><div class="progress-bar bg-blue" id="bar-experience" style="width: 0%;"></div></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Salary Match</td>
+                                                    <td id="score-salary">0%</td>
+                                                    <td><div class="progress-bar-container"><div class="progress-bar bg-cyan" id="bar-salary" style="width: 0%;"></div></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Location Match</td>
+                                                    <td id="score-location">0%</td>
+                                                    <td><div class="progress-bar-container"><div class="progress-bar bg-green" id="bar-location" style="width: 0%;"></div></div></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Career Growth</td>
+                                                    <td id="score-growth">0%</td>
+                                                    <td><div class="progress-bar-container"><div class="progress-bar bg-orange" id="bar-growth" style="width: 0%;"></div></div></td>
+                                                </tr>
+                                                <tr class="overall-row">
+                                                    <td><strong>Overall Match Score</strong></td>
+                                                    <td id="score-overall" class="text-glow">0%</td>
+                                                    <td><div class="progress-bar-container"><div class="progress-bar bg-glow" id="bar-overall" style="width: 0%;"></div></div></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        
+                                        <div class="scoring-analysis margin-top-md">
+                                            <h3>Fitting Analysis</h3>
+                                            <p id="score-reasoning" class="text-secondary"></p>
+                                            
+                                            <h3 class="margin-top-md">Missing Critical Skills</h3>
+                                            <div class="tag-container tag-container-missing" id="score-missing-skills"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Assets Tab Container -->
+                                <div class="card card-glass margin-top-md">
+                                    <div class="card-header header-tabs">
+                                        <button class="asset-tab-btn active" data-asset="cover-letter">Cover Letter</button>
+                                        <button class="asset-tab-btn" data-asset="recruiter-message">Outreach Message</button>
+                                        <button class="asset-tab-btn" data-asset="linkedin-note">LinkedIn Invite</button>
+                                        <button class="asset-tab-btn" data-asset="follow-up">Follow-Up</button>
+                                        <button class="asset-tab-btn" data-asset="checklist">Checklist</button>
+                                        <button class="asset-tab-btn" data-asset="resume-tailoring">Tailor Resume</button>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Cover Letter -->
+                                        <div class="asset-panel active" id="asset-cover-letter">
+                                            <textarea id="asset-text-cover-letter" class="asset-textarea" readonly rows="12"></textarea>
+                                            <button class="btn btn-secondary-outline btn-sm copy-btn" data-target="asset-text-cover-letter"><i class="fa-solid fa-copy"></i> Copy Cover Letter</button>
+                                        </div>
+                                        <!-- Recruiter Outreach -->
+                                        <div class="asset-panel" id="asset-recruiter-message">
+                                            <textarea id="asset-text-recruiter-message" class="asset-textarea" readonly rows="10"></textarea>
+                                            <button class="btn btn-secondary-outline btn-sm copy-btn" data-target="asset-text-recruiter-message"><i class="fa-solid fa-copy"></i> Copy Outreach Email</button>
+                                        </div>
+                                        <!-- LinkedIn connection request -->
+                                        <div class="asset-panel" id="asset-linkedin-note">
+                                            <textarea id="asset-text-linkedin-note" class="asset-textarea" readonly rows="6"></textarea>
+                                            <button class="btn btn-secondary-outline btn-sm copy-btn" data-target="asset-text-linkedin-note"><i class="fa-solid fa-copy"></i> Copy Connection Note</button>
+                                        </div>
+                                        <!-- Follow Up -->
+                                        <div class="asset-panel" id="asset-follow-up">
+                                            <textarea id="asset-text-follow-up" class="asset-textarea" readonly rows="10"></textarea>
+                                            <button class="btn btn-secondary-outline btn-sm copy-btn" data-target="asset-text-follow-up"><i class="fa-solid fa-copy"></i> Copy Follow-up Email</button>
+                                        </div>
+                                        <!-- Checklist -->
+                                        <div class="asset-panel" id="asset-checklist">
+                                            <ul id="asset-list-checklist" class="bullet-list-styled"></ul>
+                                        </div>
+                                        <!-- Resume Tailoring -->
+                                        <div class="asset-panel" id="asset-resume-tailoring">
+                                            <div class="tailoring-actions">
+                                                <button id="trigger-tailoring-btn" class="btn btn-secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> Rewrite Resume with STAR Format</button>
+                                                <div id="tailoring-loader" style="display: none;" class="margin-top-sm">
+                                                    <i class="fa-solid fa-spinner fa-spin"></i> Rewriting resume points in STAR format...
+                                                </div>
+                                            </div>
+                                            <div id="tailored-resume-display-wrapper" style="display: none;" class="margin-top-md">
+                                                <textarea id="tailored-resume-text" class="asset-textarea" readonly rows="12"></textarea>
+                                                <button class="btn btn-secondary-outline btn-sm copy-btn" data-target="tailored-resume-text"><i class="fa-solid fa-copy"></i> Copy Rewritten Resume</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. COMPANY RESEARCH PANEL -->
+                <section id="company" class="tab-panel">
+                    <div class="panel-header">
+                        <h1>Company Intelligence Agent</h1>
+                        <p>Perform complete target research on companies including stacks, reviews, and pros/cons.</p>
+                    </div>
+
+                    <div class="company-layout">
+                        <!-- Search Bar -->
+                        <div class="card card-glass">
+                            <div class="card-body search-container">
+                                <input type="text" id="company-search-input" placeholder="Enter Company Name to Research (e.g. Netflix, Flipkart, Razorpay)..." class="form-control">
+                                <button id="company-search-btn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Research Company</button>
+                            </div>
+                        </div>
+
+                        <!-- Results Container -->
+                        <div id="company-results" style="display: none;" class="margin-top-md">
+                            <div class="company-grid">
+                                <!-- Col 1: Overview & Culture -->
+                                <div class="company-left">
+                                    <div class="card card-glass">
+                                        <div class="card-header">
+                                            <h2><i class="fa-solid fa-circle-info icon-accent"></i> Company Overview</h2>
+                                        </div>
+                                        <div class="card-body">
+                                            <table class="overview-table">
+                                                <tbody>
+                                                    <tr><td><strong>Industry</strong></td><td id="comp-industry">Technology</td></tr>
+                                                    <tr><td><strong>Growth Stage</strong></td><td id="comp-stage">Late Stage</td></tr>
+                                                    <tr><td><strong>Funding</strong></td><td id="comp-funding">Public</td></tr>
+                                                    <tr><td><strong>Revenue</strong></td><td id="comp-revenue">-</td></tr>
+                                                    <tr><td><strong>Employee Count</strong></td><td id="comp-employees">1000+</td></tr>
+                                                    <tr><td><strong>Founders</strong></td><td id="comp-founders">-</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                    <div class="card card-glass margin-top-md">
+                                        <div class="card-header">
+                                            <h2><i class="fa-solid fa-handshake-angle icon-accent"></i> Engineering & Work Culture</h2>
+                                        </div>
+                                        <div class="card-body">
+                                            <h3 class="margin-bottom-sm">DevOps Maturity Level</h3>
+                                            <p id="comp-devops-maturity" class="text-secondary">-</p>
+                                            
+                                            <h3 class="margin-top-md margin-bottom-sm">Employee Culture Sentiment</h3>
+                                            <ul class="bullet-list-styled text-secondary">
+                                                <li><strong>Glassdoor:</strong> <span id="comp-glassdoor">-</span></li>
+                                                <li><strong>AmbitionBox:</strong> <span id="comp-ambitionbox">-</span></li>
+                                                <li><strong>Reddit discussions:</strong> <span id="comp-reddit">-</span></li>
+                                                <li><strong>Blind discussion:</strong> <span id="comp-blind">-</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Col 2: Tech Stack & Pros/Cons -->
+                                <div class="company-right">
+                                    <div class="card card-glass">
+                                        <div class="card-header">
+                                            <h2><i class="fa-solid fa-microchip icon-accent"></i> Estimated Technology Stack</h2>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="stack-grid">
+                                                <div class="stack-item"><strong>Cloud Platforms:</strong> <div class="tag-container" id="comp-stack-clouds"></div></div>
+                                                <div class="stack-item"><strong>Kubernetes Config:</strong> <p id="comp-stack-k8s" class="text-secondary">-</p></div>
+                                                <div class="stack-item"><strong>CI/CD Pipelines:</strong> <div class="tag-container" id="comp-stack-cicd"></div></div>
+                                                <div class="stack-item"><strong>Infrastructure as Code:</strong> <p id="comp-stack-iac" class="text-secondary">-</p></div>
+                                                <div class="stack-item"><strong>Languages:</strong> <div class="tag-container" id="comp-stack-languages"></div></div>
+                                                <div class="stack-item"><strong>Monitoring Stack:</strong> <div class="tag-container" id="comp-stack-monitoring"></div></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card card-glass margin-top-md">
+                                        <div class="card-header">
+                                            <h2><i class="fa-solid fa-triangle-exclamation icon-accent"></i> Pros, Cons & Red Flags</h2>
+                                        </div>
+                                        <div class="card-body flex-column">
+                                            <div class="alert alert-green">
+                                                <h4>Pros</h4>
+                                                <ul id="comp-pros" class="bullet-list-styled"></ul>
+                                            </div>
+                                            <div class="alert alert-yellow margin-top-sm">
+                                                <h4>Cons</h4>
+                                                <ul id="comp-cons" class="bullet-list-styled"></ul>
+                                            </div>
+                                            <div class="alert alert-red margin-top-sm">
+                                                <h4>Red Flags</h4>
+                                                <ul id="comp-redflags" class="bullet-list-styled"></ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading indicator -->
+                        <div id="company-loading" style="display: none;" class="margin-top-md text-center">
+                            <i class="fa-solid fa-spinner fa-spin loading-icon"></i>
+                            <p>Analyzing employee reviews, tech blogs, and corporate structures...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. INTERVIEW COACH PANEL -->
+                <section id="interview" class="tab-panel">
+                    <div class="panel-header">
+                        <h1>Interview Coach & Arena</h1>
+                        <p>Generate specialized interview question cards, or step into the interactive Mock Interview Arena.</p>
+                    </div>
+
+                    <div class="interview-tabs">
+                        <button class="sub-tab-btn active" data-sub="mock-arena">Mock Interview Arena</button>
+                        <button class="sub-tab-btn" data-sub="question-bank">Tailored Question Bank</button>
+                    </div>
+
+                    <!-- SUBPANEL A: MOCK INTERVIEW ARENA -->
+                    <div class="sub-panel active" id="sub-mock-arena">
+                        <div class="arena-grid">
+                            <!-- Configurations -->
+                            <div class="arena-left">
+                                <div class="card card-glass">
+                                    <div class="card-header">
+                                        <h2><i class="fa-solid fa-sliders icon-accent"></i> Arena Configurations</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label for="mock-role">Target Role</label>
+                                            <select id="mock-role" class="form-control">
+                                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                                <option value="Platform Engineer" selected>Platform Engineer</option>
+                                                <option value="Site Reliability Engineer (SRE)">SRE</option>
+                                                <option value="DevSecOps Engineer">DevSecOps Engineer</option>
+                                                <option value="AI Infrastructure Engineer">AI Infrastructure Engineer</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="mock-round">Interview Round</label>
+                                            <select id="mock-round" class="form-control">
+                                                <option value="HR Round">HR / Behavioral Round</option>
+                                                <option value="Hiring Manager Round">Hiring Manager Round</option>
+                                                <option value="Technical Round" selected>Technical Core Round</option>
+                                                <option value="System Design Round">Cloud & K8s System Design</option>
+                                                <option value="Leadership Round">Leadership & Ownership</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="mock-persona">Interviewer Persona</label>
+                                            <select id="mock-persona" class="form-control">
+                                                <option value="Recruiter">Technical Recruiter</option>
+                                                <option value="Engineering Manager">Engineering Manager</option>
+                                                <option value="CTO">CTO (Strategic & Visionary)</option>
+                                                <option value="Principal Engineer" selected>Principal Engineer (Deep Technical)</option>
+                                            </select>
+                                        </div>
+                                        <button id="start-mock-btn" class="btn btn-primary btn-block"><i class="fa-solid fa-play"></i> Start Mock Session</button>
+                                        <button id="stop-mock-btn" class="btn btn-danger btn-block margin-top-sm" style="display: none;"><i class="fa-solid fa-stop"></i> Exit Arena</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Terminal -->
+                            <div class="arena-right">
+                                <!-- Empty state -->
+                                <div class="empty-placeholder-card" id="mock-arena-placeholder">
+                                    <i class="fa-solid fa-microphone-lines placeholder-icon"></i>
+                                    <h3>Arena Standby</h3>
+                                    <p>Select your configurations and start a session. The AI Agent will assume the persona of the interviewer, ask questions, review your answers in real time, and grade you.</p>
+                                </div>
+
+                                <!-- Terminal chat -->
+                                <div id="mock-arena-terminal" style="display: none;" class="card card-glass flex-column full-height">
+                                    <div class="card-header">
+                                        <h2><i class="fa-solid fa-circle-nodes icon-accent"></i> Interview Session</h2>
+                                        <span id="interview-status-indicator" class="pulse-dot"></span>
+                                    </div>
+                                    <div class="card-body chat-body" id="mock-chat-container">
+                                        <!-- Messages get injected here -->
+                                    </div>
+                                    <div class="card-footer chat-input-area">
+                                        <textarea id="mock-user-answer" placeholder="Type your answer here..." rows="3" class="form-control"></textarea>
+                                        <button id="send-mock-answer-btn" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Answer</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUBPANEL B: TAILORED QUESTION BANK -->
+                    <div class="sub-panel" id="sub-question-bank">
+                        <div class="bank-grid">
+                            <!-- JD Input -->
+                            <div class="bank-left">
+                                <div class="card card-glass">
+                                    <div class="card-header">
+                                        <h2><i class="fa-solid fa-paste icon-accent"></i> Target Requirements</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label for="bank-role">Target Role</label>
+                                            <input type="text" id="bank-role" placeholder="e.g. Senior Platform Engineer" class="form-control">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="bank-jd">Job Description</label>
+                                            <textarea id="bank-jd" rows="10" placeholder="Paste target requirements here to generate 100 customized preparation questions..." class="form-control"></textarea>
+                                        </div>
+                                        <button id="generate-bank-btn" class="btn btn-primary btn-block"><i class="fa-solid fa-gears"></i> Generate 100 Questions</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Questions and Answers -->
+                            <div class="bank-right">
+                                <!-- Placeholder -->
+                                <div class="empty-placeholder-card" id="bank-placeholder">
+                                    <i class="fa-solid fa-box-open placeholder-icon"></i>
+                                    <h3>Question Bank Empty</h3>
+                                    <p>Input target requirements and generate questions. The coach will compile easy, medium, and hard question sheets customized for DevOps & Cloud Architect positions.</p>
+                                </div>
+
+                                <!-- Questions lists -->
+                                <div id="bank-results" style="display: none;" class="card card-glass">
+                                    <div class="card-header header-tabs">
+                                        <button class="bank-tab-btn active" data-bank="easy">Easy (20)</button>
+                                        <button class="bank-tab-btn" data-bank="medium">Medium (30)</button>
+                                        <button class="bank-tab-btn" data-bank="hard">Hard (50)</button>
+                                        <button class="bank-tab-btn" data-bank="story-outlines">STAR Stories</button>
+                                    </div>
+                                    <div class="card-body scroll-vertical max-height-600">
+                                        <div class="bank-panel active" id="bank-easy-panel">
+                                            <ol class="question-list" id="list-easy-questions"></ol>
+                                        </div>
+                                        <div class="bank-panel" id="bank-medium-panel">
+                                            <ol class="question-list" id="list-medium-questions"></ol>
+                                        </div>
+                                        <div class="bank-panel" id="bank-hard-panel">
+                                            <ol class="question-list" id="list-hard-questions"></ol>
+                                        </div>
+                                        <div class="bank-panel" id="bank-story-outlines-panel">
+                                            <div id="story-outlines-accordions" class="accordion-container"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Loading -->
+                                <div id="bank-loading" style="display: none;" class="margin-top-md text-center">
+                                    <i class="fa-solid fa-spinner fa-spin loading-icon"></i>
+                                    <p>Generating 100 custom questions and mapping STAR outlines...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. OFFER COMPARATOR PANEL -->
+                <section id="offers" class="tab-panel">
+                    <div class="panel-header">
+                        <h1>Offer Comparator & Framework</h1>
+                        <p>Input details of multiple competing job offers to receive a multi-factor decision analysis and negotiation strategies.</p>
+                    </div>
+
+                    <div class="offers-grid">
+                        <!-- Offers inputs -->
+                        <div class="offers-left">
+                            <div class="card card-glass">
+                                <div class="card-header">
+                                    <h2><i class="fa-solid fa-pen-to-square icon-accent"></i> Input Offer Details</h2>
+                                </div>
+                                <div class="card-body">
+                                    <div id="offers-list-inputs">
+                                        <!-- Interactive form inputs get dynamically updated -->
+                                    </div>
+                                    <div class="offer-inputs-actions">
+                                        <button id="add-offer-input-btn" class="btn btn-secondary-outline btn-sm"><i class="fa-solid fa-plus"></i> Add Another Offer</button>
+                                    </div>
+                                    <button id="compare-offers-btn" class="btn btn-primary btn-block margin-top-md"><i class="fa-solid fa-scale-balanced"></i> Evaluate Offer Choices</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Offer Comparison Analysis -->
+                        <div class="offers-right">
+                            <!-- Placeholder -->
+                            <div class="empty-placeholder-card" id="offers-placeholder">
+                                <i class="fa-solid fa-shuffle placeholder-icon"></i>
+                                <h3>Offers Comparator Ready</h3>
+                                <p>Provide details of two or more offers on the left (e.g. Salary, WLB, growth) to run the AI Decision Coach framework.</p>
+                            </div>
+
+                            <!-- Results -->
+                            <div id="offers-results" style="display: none;">
+                                <div class="card card-glass">
+                                    <div class="card-header">
+                                        <h2><i class="fa-solid fa-ranking-star icon-accent"></i> Preference Standings</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <ol class="preference-list" id="offers-rankings-list"></ol>
+                                        
+                                        <h3 class="margin-top-md">Multi-Factor Scorecard</h3>
+                                        <div class="table-container">
+                                            <table class="data-table card-table" id="offers-scorecard-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Company</th>
+                                                        <th>Compensation</th>
+                                                        <th>WLB</th>
+                                                        <th>Tech</th>
+                                                        <th>Growth</th>
+                                                        <th>Brand</th>
+                                                        <th>Learning</th>
+                                                        <th>Overall</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="offers-scorecard-body"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card card-glass margin-top-md">
+                                    <div class="card-header">
+                                        <h2><i class="fa-solid fa-lightbulb icon-accent"></i> Coach Decision Analysis</h2>
+                                    </div>
+                                    <div class="card-body">
+                                        <p id="offers-detailed-analysis" class="text-secondary"></p>
+                                        
+                                        <h3 class="margin-top-md">Final Recommendation & Strategy</h3>
+                                        <div class="alert alert-purple margin-top-xs">
+                                            <p id="offers-final-recommendation"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Loading -->
+                            <div id="offers-loading" style="display: none;" class="margin-top-md text-center">
+                                <i class="fa-solid fa-spinner fa-spin loading-icon"></i>
+                                <p>Running decision framework algorithms and weight matrices...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-backdrop" id="add-app-modal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Track Application manually</h2>
+                <button class="modal-close" id="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="modal-app-company">Company</label>
+                    <input type="text" id="modal-app-company" class="form-control" placeholder="Company Name">
+                </div>
+                <div class="form-group">
+                    <label for="modal-app-role">Role</label>
+                    <input type="text" id="modal-app-role" class="form-control" placeholder="e.g. DevOps Engineer">
+                </div>
+                <div class="form-group">
+                    <label for="modal-app-score">Match Score (Optional)</label>
+                    <input type="number" id="modal-app-score" class="form-control" min="0" max="100" placeholder="e.g. 85">
+                </div>
+                <div class="form-group">
+                    <label for="modal-app-status">Status</label>
+                    <select id="modal-app-status" class="form-control">
+                        <option value="To Apply">To Apply</option>
+                        <option value="Applied" selected>Applied</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-app-btn" class="btn btn-primary">Add Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frontend Core Application Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

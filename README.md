@@ -1,26 +1,6 @@
 # AI Career Agent 🚀
-## Author
+## Overview
 
-**Manish Pandey — Senior DevOps/Platform Engineer**
-
-🛠️ **Technology Stack**  
-☁️ **Cloud & Platforms**: GCP, AWS  
-
-⚙️ **Platform & DevOps**: Kubernetes, Docker, Terraform, Helm, Ansible, CI/CD  
-
-🔐 **Security & Ops**: IAM, Networking, Monitoring, Secrets Management  
-
-🧑💻 **Programming**: Python, Bash, YAML  
-
-💾 **Database**: SQL, MongoDB  
-
-**Connect With Me**  
-- GitHub: [@mpandey95](https://github.com/mpandey95)  
-- LinkedIn: [manish-pandey95](https://www.linkedin.com/in/manish-pandey95)  
-- Email: mnshkmrpnd@gmail.com  
-
-**License**  
-See LICENSE | Support: GitHub • LinkedIn
 Autonomous Job Search & Career Advisor powered by Google Gemini AI.
 
 ## Features
@@ -68,7 +48,8 @@ Autonomous Job Search & Career Advisor powered by Google Gemini AI.
 ## Prerequisites
 
 - Python 3.11+
-- Docker & Docker Compose
+- Git (for cloning the repository)
+- Docker & Docker Compose (Docker Desktop or engine)
 - Google Gemini API Key (get it from [Google AI Studio](https://aistudio.google.com/app/apikey))
 
 ## Quick Start
@@ -76,7 +57,8 @@ Autonomous Job Search & Career Advisor powered by Google Gemini AI.
 ### 1. Clone and Setup
 
 ```bash
-cd /Users/manishpandey/manish/job_serach_agent
+git clone https://github.com/mpandey95/AI-Job-Search-Agent.git
+cd AI-Job-Search-Agent
 cp .env.example .env
 ```
 
@@ -99,6 +81,23 @@ docker-compose logs -f api
 
 # Check health
 curl http://localhost:8000/health
+```
+## Management Commands
+
+The helper script `manage.py` provides convenient shortcuts:
+
+- `python manage.py start` – Build Docker images and start all services.
+- `python manage.py stop` – Stop services (prompts to delete volumes).
+- `python manage.py status` – Show container status.
+- `python manage.py logs` – Tail API logs.
+- `python manage.py run-local` – Run FastAPI directly on host (no Docker).
+
+## Deploy Script
+
+`deploy.py` is a Python wrapper that simply runs:
+
+```bash
+python manage.py start
 ```
 
 ### 4. Access the API
@@ -278,6 +277,17 @@ docker-compose down -v
 # Run a command in a container
 docker-compose exec api bash
 ```
+## Running Locally without Docker
+
+To run the FastAPI server directly on your host without Docker:
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+export GOOGLE_API_KEY=your_key_here
+python main.py
+```
 
 ## Troubleshooting
 
@@ -336,6 +346,28 @@ MIT License
 
 For issues or questions, create an issue in the repository.
 
+## Author
+
+**Manish Pandey — Senior DevOps/Platform Engineer**
+
+🛠️ **Technology Stack**  
+☁️ **Cloud & Platforms**: GCP, AWS  
+
+⚙️ **Platform & DevOps**: Kubernetes, Docker, Terraform, Helm, Ansible, CI/CD  
+
+🔐 **Security & Ops**: IAM, Networking, Monitoring, Secrets Management  
+
+🧑💻 **Programming**: Python, Bash, YAML  
+
+💾 **Database**: SQL, MongoDB  
+
+**Connect With Me**  
+- GitHub: [@mpandey95](https://github.com/mpandey95)  
+- LinkedIn: [manish-pandey95](https://www.linkedin.com/in/manish-pandey95)  
+- Email: mnshkmrpnd@gmail.com  
+
+**License**  
+See LICENSE | Support: GitHub • LinkedIn
 ---
 
 **Built with ❤️ for your career success**
